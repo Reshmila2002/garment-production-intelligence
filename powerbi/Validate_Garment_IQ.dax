@@ -1,0 +1,58 @@
+// Run in Power BI Desktop DAX Query View against the final PBIX.
+EVALUATE
+VAR TeamResults =
+    SUMMARIZECOLUMNS(
+        'garments_productivity_cleaned'[Team Label],
+        "RankValue", [Team Ranking],
+        "TopValue", [Top 10 Team Productivity]
+    )
+VAR Sewing =
+    TREATAS({"sewing"}, 'garments_productivity_cleaned'[department])
+VAR Finishing =
+    TREATAS({"finishing"}, 'garments_productivity_cleaned'[department])
+VAR January =
+    TREATAS({DATE(2015, 1, 1)}, 'garments_productivity_cleaned'[Month Start])
+RETURN
+    UNION(
+        ROW("Check", "01 Records and departments", "Pass",
+            [Total Records] = 1197 && [Total Departments] = 2
+                && CALCULATE([Department Record Count], Sewing) = 691
+                && CALCULATE([Department Record Count], Finishing) = 506),
+        ROW("Check", "02 Productivity and percentage-point gap", "Pass",
+            ROUND([Average Actual Productivity] * 100, 2) = 73.51
+                && ROUND([Average Target Productivity] * 100, 2) = 72.96
+                && ROUND([Productivity Gap (pp)], 2) = 0.55
+                && ROUND([Department Productivity Gap], 2) = 0.55),
+        ROW("Check", "03 Distinct target metrics", "Pass",
+            [Achieved Records] = 875
+                && ROUND([Target Achievement Rate] * 100, 2) = 73.10
+                && ROUND([Actual-to-Target Ratio] * 100, 2) = 100.75),
+        ROW("Check", "04 Team metrics and top 10", "Pass",
+            [Total Team Groups] = 24
+                && COUNTROWS(TeamResults) = 24
+                && COUNTROWS(FILTER(TeamResults, NOT ISBLANK([TopValue]))) = 10
+                && MINX(TeamResults, [RankValue]) = 1
+                && MAXX(TeamResults, [RankValue]) = 24
+                && ROUND([Average Team Productivity] * 100, 2) = 73.63
+                && ROUND([Top Team Productivity] * 100, 2) = 84.73),
+        ROW("Check", "05 January date context", "Pass",
+            CALCULATE([Total Records], January) = 542
+                && CALCULATE([Observed Days], January) = 26
+                && ROUND(CALCULATE([Target Achievement Rate], January) * 100, 2) = 78.04),
+        ROW("Check", "06 Sewing and January intersection", "Pass",
+            CALCULATE([Total Records], Sewing, January) = 307
+                && CALCULATE([Total Team Groups], Sewing, January) = 12),
+        ROW("Check", "07 Department operating metrics", "Pass",
+            ROUND(CALCULATE([Average Idle Time], Sewing), 4) = 1.2648
+                && CALCULATE([Average Idle Time], Finishing) = 0
+                && ROUND(CALCULATE([Average SMV], Sewing), 2) = 23.25
+                && ROUND(CALCULATE([Average Workers], Finishing), 2) = 10.25
+                && ROUND(CALCULATE([Overtime per Worker], Finishing), 2) = 180.14),
+        ROW("Check", "08 Other operational measures", "Pass",
+            [Average Overtime] > 0
+                && ROUND([Average Style Changes], 4) = 0.1504
+                && [Median Incentive] = 0),
+        ROW("Check", "09 Observation grain", "Pass",
+            DISTINCTCOUNT('garments_productivity_cleaned'[Observation Key]) = [Total Records])
+    )
+ORDER BY [Check]

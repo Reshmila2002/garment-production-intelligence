@@ -1,0 +1,14 @@
+{
+  "name": "GARMENT IQ",
+  "dataColors": [
+    "#26734D",
+    "#76AF91",
+    "#164A35",
+    "#F0B44D",
+    "#43D17A",
+    "#A4C5B4"
+  ],
+  "background": "#F4FAF6",
+  "foreground": "#102C23",
+  "tableAccent": "#26734D"
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Garment_Production_Intelligence"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "f2c57c7e-d0e3-4aea-abe6-d815f48fe054"
+  }
+}

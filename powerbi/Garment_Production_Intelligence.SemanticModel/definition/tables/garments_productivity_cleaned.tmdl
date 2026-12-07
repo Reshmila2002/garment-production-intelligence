@@ -1,0 +1,353 @@
+table garments_productivity_cleaned
+	lineageTag: 46044248-f172-457f-9353-f834e30328d7
+
+	measure 'Total Records' = ```
+			COUNTROWS('garments_productivity_cleaned')
+			
+			```
+		formatString: 0
+		lineageTag: 41d04a5c-0e42-4668-b6f9-e4e3eca10436
+
+	measure 'Average Target Productivity' = ```
+			
+			AVERAGE('garments_productivity_cleaned'[targeted_productivity])
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 7218f6ac-1bc3-444f-a8f1-4bd03e304a0b
+
+	measure 'Average Actual Productivity' = ```
+			
+			AVERAGE('garments_productivity_cleaned'[actual_productivity])
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: c46a8712-f3d8-47e4-bab8-3d94516e24eb
+
+	measure 'Productivity Gap (pp)' = ```
+			
+			([Average Actual Productivity] - [Average Target Productivity]) * 100
+			
+			```
+		formatString: +0.00;-0.00;0.00
+		lineageTag: d8e30e64-8221-4f58-83b6-be61f50ada85
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average SMV' =
+			
+			AVERAGE('garments_productivity_cleaned'[smv])
+		formatString: 0.00
+		lineageTag: ef2bbe2b-139b-4b1c-8ef6-7907970fafde
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Overtime' =
+			
+			AVERAGE('garments_productivity_cleaned'[over_time])
+		formatString: #,0.0
+		lineageTag: e24c4d2e-c0c7-4787-9f7f-b9ff58c59555
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Idle Time' =
+			
+			AVERAGE('garments_productivity_cleaned'[idle_time])
+		formatString: 0.00
+		lineageTag: 026551cc-5ee2-4bc9-9c57-bc9b2a24cd18
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Style Changes' =
+			
+			AVERAGE('garments_productivity_cleaned'[no_of_style_change])
+		formatString: 0.00
+		lineageTag: 70594c47-1af1-4f91-9467-7e36c6b68ac5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Workers' =
+			
+			AVERAGE('garments_productivity_cleaned'[no_of_workers])
+		formatString: 0.00
+		lineageTag: 2473d388-1df7-44f1-bb17-981a4d3947ec
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Departments' =
+			
+			DISTINCTCOUNT(
+			    'garments_productivity_cleaned'[department]
+			)
+		formatString: 0
+		lineageTag: 711f7ff3-141e-4e8e-b7f3-21a2ced53d44
+
+	measure 'Department Record Count' =
+			
+			COUNTROWS(
+			    'garments_productivity_cleaned'
+			)
+		formatString: 0
+		lineageTag: d60dc98a-cf1d-486c-96bf-733c29a832d8
+
+	measure 'Department Productivity Gap' =
+			
+			(
+			    [Average Actual Productivity]
+			    - [Average Target Productivity]
+			) * 100
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 6aebfcbc-6fc9-4307-81c6-0cad4fcddc2d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Team Groups' =
+			
+			COUNTROWS(
+			    SUMMARIZE(
+			        'garments_productivity_cleaned',
+			        'garments_productivity_cleaned'[department],
+			        'garments_productivity_cleaned'[team]
+			    )
+			)
+		formatString: 0
+		lineageTag: b5fe5c16-3523-47e9-9b4b-efff209a4b4f
+
+	measure 'Actual-to-Target Ratio' =
+			
+			DIVIDE(
+			    [Average Actual Productivity],
+			    [Average Target Productivity]
+			)
+		formatString: 0.00%
+		lineageTag: af5cd3c5-3fd7-4cb6-ae55-53ddd256761a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Achieved Records' = COALESCE(COUNTROWS(FILTER('garments_productivity_cleaned', 'garments_productivity_cleaned'[actual_productivity] >= 'garments_productivity_cleaned'[targeted_productivity])), 0)
+		formatString: #,0
+		lineageTag: d3e6e93d-9914-488f-9e99-bf03edd4d690
+
+	measure 'Target Achievement Rate' = DIVIDE([Achieved Records], [Total Records])
+		formatString: 0.00%
+		lineageTag: 57b139ca-6578-4913-a92b-a51fa9273b2a
+
+	measure 'Average Team Productivity' = AVERAGEX(VALUES('garments_productivity_cleaned'[Team Label]), [Average Actual Productivity])
+		formatString: 0.00%
+		lineageTag: 66bd206f-755b-4f52-bcd1-3d8d8a9f9241
+
+	measure 'Team Ranking' = IF(ISINSCOPE('garments_productivity_cleaned'[Team Label]), RANKX(ALLSELECTED('garments_productivity_cleaned'[Team Label]), ROUND([Average Actual Productivity], 10), , DESC, DENSE))
+		formatString: 0
+		lineageTag: bdc574cc-9ffa-4747-a854-bb08c521d1a4
+
+	measure 'Top Team Productivity' = MAXX(VALUES('garments_productivity_cleaned'[Team Label]), [Average Actual Productivity])
+		formatString: 0.00%
+		lineageTag: 404a307b-3da3-4061-b3d5-83e9417102c9
+
+	measure 'Top 10 Team Productivity' = VAR CurrentTeam = SELECTEDVALUE('garments_productivity_cleaned'[Team Label]) VAR TopTeams = TOPN(10, ALLSELECTED('garments_productivity_cleaned'[Team Label]), [Average Actual Productivity], DESC, 'garments_productivity_cleaned'[Team Label], ASC) RETURN IF(CONTAINS(TopTeams, 'garments_productivity_cleaned'[Team Label], CurrentTeam), [Average Actual Productivity])
+		formatString: 0.00%
+		lineageTag: 1f9524cf-0c43-4e45-99ca-ea345fb8ac03
+
+	measure 'Overtime per Worker' = AVERAGEX('garments_productivity_cleaned', DIVIDE('garments_productivity_cleaned'[over_time], 'garments_productivity_cleaned'[no_of_workers]))
+		formatString: 0.0
+		lineageTag: 4334a8c5-6e42-48b0-9e9f-9f32956b5738
+
+	measure 'Observed Days' = DISTINCTCOUNT('garments_productivity_cleaned'[date])
+		formatString: 0
+		lineageTag: b4ecd25c-eddd-495e-beeb-ab8b25b7b936
+
+	measure 'Median Incentive' = MEDIAN('garments_productivity_cleaned'[incentive])
+		formatString: #,0.0
+		lineageTag: 93f21b9d-3fca-4df0-9465-30b37d5894fb
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 487ba0b4-6e20-4cbb-9dea-6141adc37412
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 1941011b-8cec-434e-8aed-200c7c0bcc8c
+			defaultHierarchy: LocalDateTable_72b15fb2-e9ad-46fb-b2b6-0e0a2b742dc4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column quarter
+		dataType: string
+		lineageTag: f4d67a8d-756d-4d3e-9f35-9257916ecd9b
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column department
+		dataType: string
+		lineageTag: a0c430ad-f392-484d-af1b-ea2f5fcfe93c
+		summarizeBy: none
+		sourceColumn: department
+
+		annotation SummarizationSetBy = Automatic
+
+	column day
+		dataType: string
+		lineageTag: a82720a3-c758-4d95-97bb-53a5022784b7
+		summarizeBy: none
+		sourceColumn: day
+
+		annotation SummarizationSetBy = Automatic
+
+	column team
+		dataType: int64
+		formatString: 0
+		lineageTag: fa693870-fc3a-48d0-84aa-d1f20f7a910d
+		summarizeBy: none
+		sourceColumn: team
+
+		annotation SummarizationSetBy = Automatic
+
+	column targeted_productivity
+		dataType: double
+		lineageTag: 33c80235-c2dc-4e5b-86a9-f854ef0b4fe1
+		summarizeBy: none
+		sourceColumn: targeted_productivity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column smv
+		dataType: double
+		lineageTag: a06cf7fa-ab01-44ef-99cb-864f7f20ada2
+		summarizeBy: sum
+		sourceColumn: smv
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column wip
+		dataType: int64
+		formatString: 0
+		lineageTag: 1cfe14e2-cbb4-46bf-aaf9-fa637a19c3e1
+		summarizeBy: sum
+		sourceColumn: wip
+
+		annotation SummarizationSetBy = Automatic
+
+	column over_time
+		dataType: int64
+		formatString: 0
+		lineageTag: 179da17b-747e-49d6-9489-67706f31e02f
+		summarizeBy: sum
+		sourceColumn: over_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column incentive
+		dataType: int64
+		formatString: 0
+		lineageTag: faa21cb3-fe6b-4fc0-9069-ba6f3cad828d
+		summarizeBy: sum
+		sourceColumn: incentive
+
+		annotation SummarizationSetBy = Automatic
+
+	column idle_time
+		dataType: double
+		formatString: 0.00
+		lineageTag: b773b23e-5304-4229-abd8-0ef447499f6b
+		summarizeBy: sum
+		sourceColumn: idle_time
+
+		annotation SummarizationSetBy = Automatic
+
+	column idle_men
+		dataType: int64
+		formatString: 0
+		lineageTag: b371fe20-3c2e-4e87-ab70-e3e14db908d4
+		summarizeBy: sum
+		sourceColumn: idle_men
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_of_style_change
+		dataType: int64
+		formatString: 0
+		lineageTag: 604b95ba-acec-4e31-a649-d526738974c7
+		summarizeBy: sum
+		sourceColumn: no_of_style_change
+
+		annotation SummarizationSetBy = Automatic
+
+	column no_of_workers
+		dataType: double
+		lineageTag: 5b3b6809-0fae-4cfd-8c84-22bf4c5b1d03
+		summarizeBy: sum
+		sourceColumn: no_of_workers
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column actual_productivity
+		dataType: double
+		lineageTag: f125d85d-cd87-413a-8026-ddbba0bb1279
+		summarizeBy: none
+		sourceColumn: actual_productivity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Team Label' =
+			
+			'garments_productivity_cleaned'[department]
+			    & " - Team "
+			    & FORMAT(
+			        'garments_productivity_cleaned'[team],
+			        "0"
+			    )
+		lineageTag: 1243a138-8442-49bf-902c-2641b8ed7beb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Month Start' = DATE(YEAR('garments_productivity_cleaned'[date]), MONTH('garments_productivity_cleaned'[date]), 1)
+		dataType: dateTime
+		formatString: MMM yyyy
+		lineageTag: af12bffb-44c5-418a-b49a-25c46b0ca436
+		summarizeBy: none
+
+	column 'Observation Key' = FORMAT('garments_productivity_cleaned'[date], "yyyy-MM-dd") & " | " & 'garments_productivity_cleaned'[Team Label]
+		dataType: string
+		lineageTag: 5d91f9b7-e91a-48e4-9c2e-b3b00a71b9d8
+		summarizeBy: none
+
+	column 'Interruption Status' = IF('garments_productivity_cleaned'[idle_time] > 0 || 'garments_productivity_cleaned'[idle_men] > 0, "Recorded interruption", "No recorded interruption")
+		dataType: string
+		lineageTag: 5c7145ef-fcbb-4023-9ff3-5f9f74688790
+		summarizeBy: none
+
+	column 'Incentive Band' = SWITCH(TRUE(), 'garments_productivity_cleaned'[incentive] = 0, "0", 'garments_productivity_cleaned'[incentive] <= 100, "1–100", "101+")
+		dataType: string
+		lineageTag: 40354cc3-3557-41f4-af5b-17e17167d615
+		summarizeBy: none
+
+	partition garments_productivity_cleaned = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\kavin\OneDrive - University of Kelaniya\Desktop\garment-production-intelligence\data\processed\garments_productivity_cleaned.csv"),[Delimiter=",", Columns=15, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"date", type date}, {"quarter", type text}, {"department", type text}, {"day", type text}, {"team", Int64.Type}, {"targeted_productivity", type number}, {"smv", type number}, {"wip", Int64.Type}, {"over_time", Int64.Type}, {"incentive", Int64.Type}, {"idle_time", type number}, {"idle_men", Int64.Type}, {"no_of_style_change", Int64.Type}, {"no_of_workers", type number}, {"actual_productivity", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

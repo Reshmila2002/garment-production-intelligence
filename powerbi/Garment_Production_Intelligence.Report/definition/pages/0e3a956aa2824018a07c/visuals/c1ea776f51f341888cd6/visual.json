@@ -1,0 +1,151 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "c1ea776f51f341888cd6",
+  "position": {
+    "x": 270,
+    "y": 520,
+    "z": 8000,
+    "height": 178,
+    "width": 988,
+    "tabOrder": 1200
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Operational recommendations",
+                    "textStyle": {
+                      "fontFace": "Segoe UI",
+                      "fontSize": "17pt",
+                      "color": "#164A35",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Review recorded sewing interruptions with line supervisors. Check case counts and production mix before changing procedures.",
+                    "textStyle": {
+                      "fontFace": "Segoe UI",
+                      "fontSize": "12pt",
+                      "color": "#102C23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Compare overtime and SMV within departments and review incentive exceptions separately. The top incentive band contains a payment of 3,600.",
+                    "textStyle": {
+                      "fontFace": "Segoe UI",
+                      "fontSize": "12pt",
+                      "color": "#102C23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Figures on this page respond to filters. Recommendations use the full dataset. Observational comparisons cannot establish cause and effect.",
+                    "textStyle": {
+                      "fontFace": "Segoe UI",
+                      "fontSize": "12pt",
+                      "color": "#102C23"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Sources: SQL manufacturing and trends reports, Python operational notebook, and statistical productivity notebook.",
+                    "textStyle": {
+                      "fontFace": "Segoe UI",
+                      "fontSize": "11pt",
+                      "color": "#26734D"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#F4FAF6'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#A4C5B4'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

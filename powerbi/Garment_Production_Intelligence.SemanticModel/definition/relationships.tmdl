@@ -1,0 +1,5 @@
+relationship 1941011b-8cec-434e-8aed-200c7c0bcc8c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: garments_productivity_cleaned.date
+	toColumn: LocalDateTable_72b15fb2-e9ad-46fb-b2b6-0e0a2b742dc4.Date
+
